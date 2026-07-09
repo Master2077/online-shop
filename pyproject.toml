@@ -6,7 +6,7 @@ authors = [
     {name = "Stoun",email = "doctor_stoun@example.com"}
 ]
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.8"
 dependencies = [
     "black (>=26.3.1,<27.0.0)",
     "isort (>=8.0.1,<9.0.0)",
