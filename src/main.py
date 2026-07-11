@@ -55,7 +55,7 @@ class Category:
 
     name: str
     description: str
-    products: len
+    __products: len
 
     category_count = 0
     __product_count = 0
@@ -63,20 +63,21 @@ class Category:
     def __init__(self, name, description, products):
         self.name = name
         self.description = description
-        self.products = products
+        self.__products = products
         Category.category_count += 1  # Общее количество созданных категорий
         Category.__product_count += len(products)  # Общее количество созданных продуктов
 
     @property
-    def list_of_products(self):
-        product_list = []
-        for product in self.products:
-            product_list.append(f'{product.name}, {product.price}. Остаток: {product.quantity} шт.')
+    def products(self):
+        product_list = ''
+        for product in self.__products:
+            product_list += f'{product.name}, {product.price}. Остаток: {product.quantity} шт.\n'
         return product_list
 
     def add_product(self, new_product):
-        self.products.append(new_product)
+        self.__products.append(new_product)
         Category.__product_count += 1
+        Category.category_count += 1
 
 
 product1 = Product("Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5)
@@ -97,6 +98,7 @@ category2 = Category(
 
 
 if __name__ == "__main__":
+    print(category1.products)
     print(product1.name)
     print(product1.description)
 
@@ -129,7 +131,7 @@ if __name__ == "__main__":
     print(Category.category_count)
     category2.add_product(Product('Айфон', 'Не для нищих', 250.0, 1))
     print(category2.category_count)
-    print(category2.list_of_products)
+    print(category2.products)
     print(product4.name)
 
     Product.new_product({
@@ -156,4 +158,4 @@ if __name__ == "__main__":
     print(products[0].name)  # Samsung
     print(products[0].quantity)  # 7
 
-    print(category2.list_of_products)
+    print(category2.products)

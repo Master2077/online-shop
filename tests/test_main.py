@@ -59,24 +59,24 @@ def test_category_smartphones(category_smartphones):
     assert category_smartphones.name == "Смартфоны"
     assert category_smartphones.description == ("Смартфоны, как средство не только коммуникации, "
                                                 "но и получения дополнительных функций для удобства жизни")
-    assert category_smartphones.products == [product1, product2, product3]
 
-    assert (category_smartphones.list_of_products ==
-            ['Samsung Galaxy S23 Ultra, 180000.0. Остаток: 5 шт.', 'Iphone 15, 210000.0. Остаток: 8 шт.',
-             'Xiaomi Redmi Note 11, 31000.0. Остаток: 14 шт.'])
+    assert (category_smartphones.products ==
+            'Samsung Galaxy S23 Ultra, 180000.0. Остаток: 5 шт.\n', 'Iphone 15, 210000.0. Остаток: 8 шт.\n',
+             'Xiaomi Redmi Note 11, 31000.0. Остаток: 14 шт.\n')
 
 def test_category_tv(category_tv):
     assert  category_tv.name == "Телевизоры"
     assert  category_tv.description == ("Современный телевизор, который позволяет наслаждаться просмотром, "
                                         "станет вашим другом и помощником")
-    assert category_tv.products == [product4]
 
-    assert category_tv.list_of_products == ['55" QLED 4K, 10. Остаток: 7 шт.']
+    assert category_tv.products == '55" QLED 4K, 10. Остаток: 7 шт.\n'
 
     category_tv.add_product(Product('Айфон', 'Не для нищих', 250.0, 1))
-    assert category_tv.list_of_products == ['55" QLED 4K, 10. Остаток: 7 шт.', 'Айфон, 250.0. Остаток: 1 шт.']
+    assert (category_tv.products == '55" QLED 4K, 10. Остаток: 7 шт.\n',
+        'Айфон, 250.0. Остаток: 1 шт.\n')
 
 def test_category_count():
     assert Category.category_count == 4
+
 
 
