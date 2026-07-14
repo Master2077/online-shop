@@ -13,6 +13,8 @@ class Product:
         self.__price = price
         self.quantity = quantity
 
+    def __str__(self):
+        return f'{self.name}, {self.__price} руб. Остаток: {self.quantity} шт.'
 
     @property
     def price(self):
@@ -31,6 +33,9 @@ class Product:
         new_price = input('Понизить цену? y/n ')
         if new_price == 'y':
             self.__price = value
+
+    def __add__(self, other):
+        return self.price * self.quantity + other.price * other.quantity
 
 
     @classmethod
@@ -67,16 +72,40 @@ class Category:
         Category.category_count += 1  # Общее количество созданных категорий
         Category.product_count += len(products)  # Общее количество созданных продуктов
 
+
+    def __str__(self):
+        total_pieces = sum(p.quantity for p in self.__products)
+        return f'{self.name}, количество продуктов: {total_pieces} шт.'
+
     @property
     def products(self):
         product_list = ''
         for product in self.__products:
-            product_list += f'{product.name}, {product.price}. Остаток: {product.quantity} шт.\n'
+            product_list += f'{product}\n'
         return product_list
 
     def add_product(self, new_product):
         self.__products.append(new_product)
         Category.product_count += 1
+
+    def iter_products(self):
+        return iter(self.__products)
+
+    def __iter__(self):
+        return self.iter_products()
+
+
+class ProductsOfTheCategory:
+
+    def __init__(self, category_obj):
+        self.category_obj = iter(category_obj)
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        return next(self.category_obj)
+
 
 
 
@@ -98,10 +127,17 @@ category2 = Category(
 
 
 if __name__ == "__main__":
+    iterator = ProductsOfTheCategory(category1)
+
+    for task in iterator:
+        print(task)
+    print(category2)
+    print(product2)
     print(category1.products)
     print(product1.name)
     print(product1.description)
-
+    product1.price = 1
+    print(product1.price)
     product4.price = -4
     print(product4.price)
 
@@ -160,3 +196,5 @@ if __name__ == "__main__":
 
     print(category2.products)
 
+    c = product1 + product2
+    print(c)
