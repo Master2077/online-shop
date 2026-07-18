@@ -1,6 +1,8 @@
 import pytest
 
-from src.main import Product, Category, ProductsOfTheCategory, product1, product2, product3, product4
+from src.main import (Product, Category, ProductsOfTheCategory, Smartphone,
+                      LawnGrass, product1, product2, product3, product4, s1, s2,
+                      g1, g2)
 
 
 @pytest.fixture
@@ -67,8 +69,12 @@ def test_category_smartphones(category_smartphones):
     assert (category_smartphones.products ==
             'Samsung Galaxy S23 Ultra, 180000.0. Остаток: 5 шт.\n', 'Iphone 15, 210000.0. Остаток: 8 шт.\n',
              'Xiaomi Redmi Note 11, 31000.0. Остаток: 14 шт.\n')
-
-    assert str(category_smartphones) == 'Смартфоны, количество продуктов: 27 шт.'
+    category_smartphones.add_product(s1)
+    assert (category_smartphones.products == 'Samsung Galaxy S23 Ultra, 180000.0 руб. Остаток: 5 шт.\n',
+                                                'Iphone 15, 210000.0 руб. Остаток: 8 шт.\n',
+                                                'Xiaomi Redmi Note 11, 31000.0 руб. Остаток: 14 шт.\n',
+                                                'iPhone 15, 75000 руб. Остаток: 2 шт.\n')
+    assert str(category_smartphones) == 'Смартфоны, количество продуктов: 29 шт.'
 
 def test_category_tv(category_tv):
     assert  category_tv.name == "Телевизоры"
@@ -88,6 +94,14 @@ def test_category_count():
 
 def test_add_product(product_iphone, product_samsung):
     assert product_samsung + product_iphone == 2580000.0
+    assert s1 + s2 == 218000
+    assert g1 + g2 == 22100
+
+    with pytest.raises(TypeError) as exc_info:
+        _ = s1 + g2
+
+    assert str(exc_info.value) == 'Складывать товары можно только одной категории'
+
 
 def test_product_of_the_category(category_smartphones):
     iterator = ProductsOfTheCategory(category_smartphones)
