@@ -83,11 +83,11 @@ def test_category_tv(category_tv):
 
     assert category_tv.products == '55" QLED 4K, 10 руб. Остаток: 7 шт.\n'
 
-    category_tv.add_product(Product('Айфон', 'Не для нищих', 250.0, 1))
+    category_tv.add_product(Product('Айфон', 'Не для нищих', 250.0, 2))
     assert (category_tv.products == '55" QLED 4K, 10. Остаток: 7 шт.\n',
         'Айфон, 250.0. Остаток: 1 шт.\n')
 
-    assert str(category_tv) == 'Телевизоры, количество продуктов: 8 шт.'
+    assert str(category_tv) == 'Телевизоры, количество продуктов: 9 шт.'
 
 def test_category_count():
     assert Category.category_count == 4
@@ -99,6 +99,11 @@ def test_add_product(product_iphone, product_samsung):
 
     with pytest.raises(TypeError) as exc_info:
         _ = s1 + g2
+
+    assert str(exc_info.value) == 'Складывать товары можно только одной категории'
+
+    with pytest.raises(TypeError) as exc_info:
+        _ = g1 + s2
 
     assert str(exc_info.value) == 'Складывать товары можно только одной категории'
 
@@ -115,7 +120,5 @@ def test_product_of_the_category(category_smartphones):
     )
 
     assert result == expected
-
-
 
 
