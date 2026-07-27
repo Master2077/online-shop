@@ -1,6 +1,15 @@
+from abc import ABC, abstractmethod
 from typing import Iterator, List, Optional
 
-class Product:
+class BaseProduct(ABC):
+
+    @abstractmethod
+    def price(self):
+        """Возвращает цену продукта."""
+        pass
+
+
+class Product(BaseProduct):
     """Класс представляющий название, описание, цену и количество штук товара"""
 
     name: str
@@ -9,6 +18,7 @@ class Product:
     quantity: int
 
     def __init__(self, name: str, description: str, price: float, quantity: int):
+        super().__init__()
         self.name = name
         self.description = description
         self.__price = price
@@ -112,7 +122,17 @@ class ProductsOfTheCategory:
         return next(self.category_obj)
 
 
-class Smartphone(Product):
+class MixinLog:
+
+    def __init__(self, name, description, price, quantity):
+        super().__init__(name, description, price, quantity)
+        print(repr(self))
+
+    def __repr__(self):
+        return f"{self.__class__.__name__}('{self.name}', '{self.description}', '{self.price}', '{self.quantity}',)"
+
+
+class Smartphone(MixinLog, Product):
     """Товары категории 'Смартфоны'"""
 
     def __init__(self, name: str, description: str, price: float, quantity: int,
@@ -124,7 +144,7 @@ class Smartphone(Product):
         self.color = color
 
 
-class LawnGrass(Product):
+class LawnGrass(MixinLog, Product):
     """Товары категории 'Трава газонная'"""
 
     def __init__(self, name: str, description: str, price: float, quantity: int, country: str,
@@ -201,3 +221,6 @@ if __name__ == "__main__":
     print(category1.products)
 
     print(category1)
+    print()
+    f = BaseProduct
+    print(s1.quantity)
