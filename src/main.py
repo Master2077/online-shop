@@ -1,7 +1,9 @@
 from abc import ABC, abstractmethod
 from typing import Iterator, List, Optional
 
+
 class BaseProduct(ABC):
+    """Абстрактный класс для Product"""
 
     @abstractmethod
     def price(self):
@@ -123,6 +125,7 @@ class ProductsOfTheCategory:
 
 
 class MixinLog:
+    """Миксина для логирования создания объектов"""
 
     def __init__(self, name, description, price, quantity):
         super().__init__(name, description, price, quantity)
@@ -135,8 +138,17 @@ class MixinLog:
 class Smartphone(MixinLog, Product):
     """Товары категории 'Смартфоны'"""
 
-    def __init__(self, name: str, description: str, price: float, quantity: int,
-                 efficiency: int, model: str, memory: int, color: str):
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        efficiency: int,
+        model: str,
+        memory: int,
+        color: str,
+    ):
         super().__init__(name, description, price, quantity)
         self.efficiency = efficiency
         self.model = model
@@ -147,8 +159,16 @@ class Smartphone(MixinLog, Product):
 class LawnGrass(MixinLog, Product):
     """Товары категории 'Трава газонная'"""
 
-    def __init__(self, name: str, description: str, price: float, quantity: int, country: str,
-                 germination_period: int, color: str):
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        country: str,
+        germination_period: int,
+        color: str,
+    ):
         super().__init__(name, description, price, quantity)
         self.germination_period = germination_period
         self.country = country

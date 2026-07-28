@@ -1,7 +1,7 @@
 import pytest
 
 from src.main import (Product, Category, ProductsOfTheCategory, Smartphone,
-                      LawnGrass, product1, product2, product3, product4, s1, s2,
+                      LawnGrass, MixinLog, product1, product2, product3, product4, s1, s2,
                       g1, g2)
 
 
@@ -120,5 +120,24 @@ def test_product_of_the_category(category_smartphones):
     )
 
     assert result == expected
+
+
+def test_mixin_log_prints_repr(capsys):
+    obj = Smartphone(
+        name="iPhone 15",
+        description="Смартфон Apple",
+        price=75000,
+        quantity=2,
+        efficiency=95,
+        model="A3090",
+        memory=256,
+        color="black",
+    )
+
+    captured = capsys.readouterr()
+    out = captured.out.strip()
+
+    expected_repr = repr(obj)
+    assert out == expected_repr
 
 
