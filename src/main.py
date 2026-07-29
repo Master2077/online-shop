@@ -10,8 +10,18 @@ class BaseProduct(ABC):
         """Возвращает цену продукта."""
         pass
 
+class MixinLog:
+    """Миксина для логирования создания объектов"""
 
-class Product(BaseProduct):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        print(repr(self))
+
+    def __repr__(self):
+        return f"{self.__class__.__name__}('{self.name}', '{self.description}', '{self.price}', '{self.quantity}',)"
+
+
+class Product(BaseProduct, MixinLog):
     """Класс представляющий название, описание, цену и количество штук товара"""
 
     name: str
@@ -20,11 +30,11 @@ class Product(BaseProduct):
     quantity: int
 
     def __init__(self, name: str, description: str, price: float, quantity: int):
-        super().__init__()
         self.name = name
         self.description = description
         self.__price = price
         self.quantity = quantity
+        super().__init__()
 
     def __str__(self) -> str:
         return f"{self.name}, {self.__price} руб. Остаток: {self.quantity} шт."
@@ -124,18 +134,8 @@ class ProductsOfTheCategory:
         return next(self.category_obj)
 
 
-class MixinLog:
-    """Миксина для логирования создания объектов"""
 
-    def __init__(self, name, description, price, quantity):
-        super().__init__(name, description, price, quantity)
-        print(repr(self))
-
-    def __repr__(self):
-        return f"{self.__class__.__name__}('{self.name}', '{self.description}', '{self.price}', '{self.quantity}',)"
-
-
-class Smartphone(MixinLog, Product):
+class Smartphone(Product):
     """Товары категории 'Смартфоны'"""
 
     def __init__(
@@ -156,7 +156,7 @@ class Smartphone(MixinLog, Product):
         self.color = color
 
 
-class LawnGrass(MixinLog, Product):
+class LawnGrass(Product):
     """Товары категории 'Трава газонная'"""
 
     def __init__(
