@@ -1,15 +1,27 @@
 from abc import ABC, abstractmethod
 from typing import Iterator, List, Optional
 
+
 class BaseProduct(ABC):
+    """Абстрактный класс для Product"""
 
     @abstractmethod
     def price(self):
         """Возвращает цену продукта."""
         pass
 
+class MixinLog:
+    """Миксина для логирования создания объектов"""
 
-class Product(BaseProduct):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        print(repr(self))
+
+    def __repr__(self):
+        return f"{self.__class__.__name__}('{self.name}', '{self.description}', '{self.price}', '{self.quantity}',)"
+
+
+class Product(BaseProduct, MixinLog):
     """Класс представляющий название, описание, цену и количество штук товара"""
 
     name: str
@@ -18,11 +30,11 @@ class Product(BaseProduct):
     quantity: int
 
     def __init__(self, name: str, description: str, price: float, quantity: int):
-        super().__init__()
         self.name = name
         self.description = description
         self.__price = price
         self.quantity = quantity
+        super().__init__()
 
     def __str__(self) -> str:
         return f"{self.name}, {self.__price} руб. Остаток: {self.quantity} шт."
@@ -122,21 +134,21 @@ class ProductsOfTheCategory:
         return next(self.category_obj)
 
 
-class MixinLog:
 
-    def __init__(self, name, description, price, quantity):
-        super().__init__(name, description, price, quantity)
-        print(repr(self))
-
-    def __repr__(self):
-        return f"{self.__class__.__name__}('{self.name}', '{self.description}', '{self.price}', '{self.quantity}',)"
-
-
-class Smartphone(MixinLog, Product):
+class Smartphone(Product):
     """Товары категории 'Смартфоны'"""
 
-    def __init__(self, name: str, description: str, price: float, quantity: int,
-                 efficiency: int, model: str, memory: int, color: str):
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        efficiency: int,
+        model: str,
+        memory: int,
+        color: str,
+    ):
         super().__init__(name, description, price, quantity)
         self.efficiency = efficiency
         self.model = model
@@ -144,11 +156,19 @@ class Smartphone(MixinLog, Product):
         self.color = color
 
 
-class LawnGrass(MixinLog, Product):
+class LawnGrass(Product):
     """Товары категории 'Трава газонная'"""
 
-    def __init__(self, name: str, description: str, price: float, quantity: int, country: str,
-                 germination_period: int, color: str):
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        country: str,
+        germination_period: int,
+        color: str,
+    ):
         super().__init__(name, description, price, quantity)
         self.germination_period = germination_period
         self.country = country
