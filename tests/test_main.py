@@ -140,4 +140,15 @@ def test_mixin_log_prints_repr(capsys):
     expected_repr = repr(obj)
     assert out == expected_repr
 
+@pytest.fixture
+def empty_category():
+    return Category("Смартфоны",
+                    "Смартфоны, как средство не только коммуникации,"
+                    " но и получения дополнительных функций для удобства жизни",
+                    [])
+
+def test_average_price_of_all_products(category_tv, category_smartphones, empty_category):
+    assert category_tv.average_price_of_all_products() == 10.0
+    assert category_smartphones.average_price_of_all_products() == 140333.33333333334
+    assert empty_category.average_price_of_all_products() == 0
 

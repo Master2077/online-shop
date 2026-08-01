@@ -33,7 +33,10 @@ class Product(BaseProduct, MixinLog):
         self.name = name
         self.description = description
         self.__price = price
-        self.quantity = quantity
+        if quantity > 0 :
+            self.quantity = quantity
+        else:
+            raise ValueError('Товар с нулевым количеством не может быть добавлен')
         super().__init__()
 
     def __str__(self) -> str:
@@ -96,6 +99,13 @@ class Category:
         self.__products = products
         Category.category_count += 1  # Общее количество созданных категорий
         Category.product_count += len(products)  # Общее количество созданных продуктов
+
+    def average_price_of_all_products(self):
+        try:
+            average_price = sum(p.price for p in self.__products) / len(self.__products)
+            return average_price
+        except  ZeroDivisionError:
+            return 0
 
     def __str__(self) -> str:
         total_pieces = sum(p.quantity for p in self.__products)
@@ -244,3 +254,5 @@ if __name__ == "__main__":
     print()
     f = BaseProduct
     print(s1.quantity)
+    print(category1)
+    print(category1.average_price_of_all_products())
